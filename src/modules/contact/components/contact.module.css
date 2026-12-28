@@ -16,6 +16,11 @@
   text-wrap: balance;
 }
 
+/* Three lines in Portuguese, in the height that English fills with two. */
+.layout h2:lang(pt) {
+  font-size: min(15vw, 19svh);
+}
+
 .write {
   display: grid;
   justify-items: start;
@@ -78,6 +83,10 @@
 @media (max-width: 820px) {
   .layout h2 {
     font-size: min(21vw, 15svh);
+  }
+
+  .layout h2:lang(pt) {
+    font-size: min(21vw, 10svh);
   }
 
   .address {

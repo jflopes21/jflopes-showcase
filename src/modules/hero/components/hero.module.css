@@ -126,6 +126,18 @@
     font-size: 1rem;
   }
 
+  .intro {
+    transform-origin: 0 100%;
+  }
+
+  /* Same box as the still, so the first frame lands exactly on it. */
+  .canvas {
+    inset: 0 auto auto 50%;
+    width: auto;
+    max-width: none;
+    translate: -50% 0;
+  }
+
   .call {
     max-width: 41vw;
     white-space: normal;

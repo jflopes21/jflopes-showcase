@@ -32,7 +32,14 @@ export const Water = ({ level, color }: WaterProps) => {
     let frame = 0;
     let last = 0;
 
+    const panel = canvas.closest('[data-panel]');
+
     const draw = () => {
+      frame = requestAnimationFrame(draw);
+
+      // Covered by the next panel, it still counts as on screen.
+      if (panel?.hasAttribute('data-asleep')) return;
+
       const now = performance.now();
       const seconds = Math.min((now - last) / 1000, MAX_FRAME_SECONDS);
       last = now;
@@ -41,7 +48,6 @@ export const Water = ({ level, color }: WaterProps) => {
       else advance(sea, levelRef.current, seconds);
 
       pour(canvas, sea, color);
-      frame = requestAnimationFrame(draw);
     };
 
     // Off screen it stops, to save battery.

@@ -51,7 +51,7 @@
 }
 
 .step[data-role='fullstack'] {
-  --step: var(--color-hot);
+  --step: #ffb9a3;
   height: 100%;
 }
 

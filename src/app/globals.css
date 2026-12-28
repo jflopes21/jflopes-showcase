@@ -134,6 +134,13 @@
   }
 }
 
+/* Panels stay stuck under the next one: the hidden ones must not keep moving. */
+[data-asleep] *,
+[data-asleep] *::before,
+[data-asleep] *::after {
+  animation-play-state: paused !important;
+}
+
 /* Demos have a fixed box, so the ones far from the screen can wait to be drawn. */
 [data-panel]:not([data-near]) [data-lazy] {
   content-visibility: auto;

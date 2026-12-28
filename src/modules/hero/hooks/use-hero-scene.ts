@@ -1,8 +1,6 @@
 import { type RefObject, useEffect, useState } from 'react';
-import type { HeroSceneHandle } from '../services/hero-scene';
 
 const PHONE = '(max-width: 820px)';
-const WAKE_EVENTS = ['pointerdown', 'touchstart', 'scroll', 'keydown'] as const;
 
 const whenIdle = (run: () => void): (() => void) => {
   if ('requestIdleCallback' in window) {
@@ -17,8 +15,8 @@ const whenIdle = (run: () => void): (() => void) => {
 };
 
 /**
- * Loads the 3D scene after the page is readable. Phones wait for the first touch or
- * scroll, which saves data, battery and time.
+ * Brings the opening to life after the page is readable: the live 3D scene on
+ * computers, the same scene already rendered on phones.
  */
 export const useHeroScene = (
   stageRef: RefObject<HTMLDivElement | null>,
@@ -34,16 +32,25 @@ export const useHeroScene = (
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let stopped = false;
-    let handle: HeroSceneHandle | null = null;
-    let loading = false;
-    let cancelIdle = () => {};
+    let handle: { dispose: () => void } | null = null;
 
     const start = async () => {
-      if (stopped || loading) return;
-
-      loading = true;
-
       try {
+        if (window.matchMedia(PHONE).matches) {
+          const { createOpeningFrames } = await import(
+            '../services/opening-frames'
+          );
+
+          if (stopped) return;
+
+          handle = createOpeningFrames({
+            stage,
+            canvas,
+            onReady: () => setLive(true),
+          });
+          return;
+        }
+
         const { createHeroScene } = await import('../services/hero-scene');
 
         if (stopped) return;
@@ -55,23 +62,11 @@ export const useHeroScene = (
       }
     };
 
-    const wake = () => {
-      WAKE_EVENTS.forEach((name) => window.removeEventListener(name, wake));
-      void start();
-    };
-
-    WAKE_EVENTS.forEach((name) =>
-      window.addEventListener(name, wake, { passive: true })
-    );
-
-    if (!window.matchMedia(PHONE).matches || window.scrollY > 0) {
-      cancelIdle = whenIdle(() => void start());
-    }
+    const cancelIdle = whenIdle(() => void start());
 
     return () => {
       stopped = true;
       cancelIdle();
-      WAKE_EVENTS.forEach((name) => window.removeEventListener(name, wake));
       handle?.dispose();
     };
   }, [stageRef, canvasRef]);

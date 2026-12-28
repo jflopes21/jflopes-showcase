@@ -6,6 +6,8 @@ import { panelStore } from '../services/panel-store';
 import type { PanelId } from '../types/panel.type';
 
 const LIFT_PERCENT = -9;
+/** How long the page must rest before a far panel is prepared. */
+const REST_MS = 220;
 /** Height of the menu's middle line, where its colour is decided. */
 const BAR_MIDDLE = 30;
 
@@ -21,6 +23,8 @@ interface Slot {
   gap: number;
   color: string;
   background: string;
+  asleep?: boolean;
+  lift?: string;
 }
 
 /**
@@ -34,6 +38,7 @@ export const usePanelScroll = (): void => {
     const probe = document.createElement('div');
     let slots: Slot[] = [];
     let frame = 0;
+    let restTimer = 0;
 
     probe.style.cssText =
       'position:absolute;top:0;height:100svh;width:0;visibility:hidden';
@@ -56,10 +61,21 @@ export const usePanelScroll = (): void => {
           ? segment(y, slot.top + slot.extra + slot.gap, next.top)
           : 0;
 
-        slot.inner.style.transform =
+        const lift =
           covered > 0 && !reduced.matches
             ? `translateY(${LIFT_PERCENT * covered}%)`
             : '';
+        const asleep = covered === 1 || y < slot.top - height;
+
+        if (lift !== slot.lift) {
+          slot.lift = lift;
+          slot.inner.style.transform = lift;
+        }
+
+        if (asleep !== slot.asleep) {
+          slot.asleep = asleep;
+          slot.panel.toggleAttribute('data-asleep', asleep);
+        }
       });
 
       if (bar && behindBar) {
@@ -103,8 +119,24 @@ export const usePanelScroll = (): void => {
       update();
     };
 
+    /** Lays out the next panel while the page rests, never during a scroll. */
+    const prepareNext = () => {
+      const slot = slots.find(({ panel }) => !('near' in panel.dataset));
+
+      if (!slot) return;
+
+      slot.panel.dataset.near = '';
+      rest();
+    };
+
+    const rest = () => {
+      window.clearTimeout(restTimer);
+      restTimer = window.setTimeout(prepareNext, REST_MS);
+    };
+
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
+      rest();
     };
 
     /** Keyboard: a focused control must never sit under the next panel. */
@@ -129,6 +161,7 @@ export const usePanelScroll = (): void => {
     };
 
     measure();
+    rest();
 
     const resize = new ResizeObserver(measure);
     slots.forEach(({ inner }) => resize.observe(inner));
@@ -139,6 +172,7 @@ export const usePanelScroll = (): void => {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(restTimer);
       resize.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
