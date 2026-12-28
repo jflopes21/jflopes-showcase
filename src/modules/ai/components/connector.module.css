@@ -1,0 +1,330 @@
+.layout {
+  display: grid;
+  min-height: calc(100svh - var(--bar) - 6svh);
+  align-items: center;
+  gap: 4vw;
+  grid-template-columns: minmax(270px, 0.8fr) minmax(0, 1.7fr);
+}
+
+.copy {
+  display: grid;
+  gap: 2.6svh;
+}
+
+.copy p + p {
+  max-width: 34ch;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.demo {
+  display: grid;
+  height: min(68svh, 560px);
+  align-items: stretch;
+  grid-template-columns: 1fr clamp(40px, 6vw, 90px) 1fr;
+}
+
+.side,
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 30px);
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.side {
+  background: #fbf1e6;
+  color: #2a1508;
+}
+
+.app {
+  background: #dcf5e8;
+  color: #14161b;
+}
+
+.name {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.question {
+  max-width: 92%;
+  min-height: 54px;
+  align-self: flex-end;
+  padding: 12px 20px;
+  border-radius: 24px 24px 6px;
+  background: #b8431f;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.question:enabled {
+  animation: nudge 2.4s ease-out infinite;
+}
+
+.question:hover:enabled {
+  transform: scale(1.03);
+}
+
+.question:disabled {
+  cursor: default;
+}
+
+@keyframes nudge {
+  0% {
+    outline: 3px solid rgb(184 67 31 / 0.8);
+    outline-offset: 0;
+  }
+
+  60%,
+  100% {
+    outline: 3px solid transparent;
+    outline-offset: 14px;
+  }
+}
+
+.question:focus-visible {
+  outline: 3px solid #2a1508;
+  outline-offset: 3px;
+  animation: none;
+}
+
+.reply {
+  max-width: 24ch;
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.demo[data-state='open'] .reply {
+  animation: tell 0.7s var(--ease-out-expo);
+}
+
+@keyframes tell {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* What passes between them. It stops at the door until there is a key. */
+.wire {
+  position: relative;
+  align-self: center;
+  height: 6px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.wire i {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffc933;
+  transition: left 0.8s var(--ease-out-expo);
+}
+
+.demo[data-state='consent'] .wire i {
+  left: calc(100% - 28px);
+}
+
+.demo[data-state='checking'] .wire i,
+.demo[data-state='open'] .wire i {
+  background: #3ecf8e;
+}
+
+.demo[data-state='checking'] .wire i {
+  animation: shuttle 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes shuttle {
+  to {
+    left: calc(100% - 28px);
+  }
+}
+
+.room {
+  position: relative;
+  display: grid;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #3ecf8e;
+  place-items: center;
+}
+
+.inside {
+  font-size: clamp(2rem, 3.8vw, 3.8rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.door {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  background: #14161b;
+  color: #ffc933;
+  place-items: center;
+  transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.door svg {
+  width: clamp(54px, 6vw, 84px);
+}
+
+.demo[data-state='open'] .door {
+  transform: translateY(-101%);
+}
+
+.cut {
+  min-height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.cut:hover {
+  background: #14161b;
+  color: #fff;
+}
+
+.consent {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 28px);
+  border-radius: 26px 26px 0 0;
+  background: #fff;
+  box-shadow: 0 -20px 40px -10px rgb(0 0 0 / 0.4);
+  line-height: 1.38;
+  animation: sheet 0.5s var(--ease-out-expo);
+}
+
+@keyframes sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.consent b {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.consent button {
+  min-height: 52px;
+  margin-top: 6px;
+  border-radius: 16px;
+  background: #14161b;
+  color: #fff;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.consent button:hover {
+  background: #0c6b43;
+}
+
+.app button:focus-visible {
+  outline-color: #14161b;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    align-content: space-between;
+    align-items: stretch;
+    gap: 2svh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .demo {
+    height: auto;
+    min-height: 390px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 26px minmax(0, 1fr);
+  }
+
+  .copy {
+    gap: 1.2svh;
+  }
+
+  .copy p + p {
+    max-width: none;
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+
+  .side,
+  .app {
+    gap: 10px;
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .side {
+    min-height: 158px;
+  }
+
+  .reply {
+    max-width: none;
+    font-size: 1.1rem;
+  }
+
+  .wire {
+    width: 6px;
+    height: 100%;
+    justify-self: center;
+  }
+
+  .wire i,
+  .demo[data-state='consent'] .wire i {
+    top: 0;
+    left: -7px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .demo[data-state='checking'] .wire i {
+    animation-name: shuttle-down;
+  }
+
+  @keyframes shuttle-down {
+    to {
+      transform: translateY(8px);
+    }
+  }
+}
+
+@media (max-width: 820px) {
+  .layout {
+    min-height: calc(100svh - var(--bar) - 2.9svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question:enabled,
+  .demo[data-state] .reply,
+  .demo[data-state='checking'] .wire i,
+  .consent {
+    animation: none;
+  }
+
+  .door,
+  .wire i {
+    transition: none;
+  }
+}

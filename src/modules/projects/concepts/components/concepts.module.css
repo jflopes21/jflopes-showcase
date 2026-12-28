@@ -1,0 +1,388 @@
+.layout {
+  display: grid;
+  min-height: 100svh;
+  gap: 3svh;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.4svh 40px;
+  padding: 0 var(--side);
+}
+
+.head h2 {
+  max-width: 13ch;
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+}
+
+.head p {
+  max-width: 34ch;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.half {
+  --half: #ffc933;
+  --bg: var(--half);
+  --fg: #1c1608;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 1.2svh;
+  padding: 3.4svh var(--side) 4svh;
+  background: var(--half);
+}
+
+.half[data-side='imobijud'] {
+  --half: #b9e4d8;
+}
+
+.half h3 {
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-stretch: 110%;
+}
+
+.lead {
+  max-width: 40ch;
+  font-size: clamp(1.02rem, 1.25vw, 1.2rem);
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.drawing {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2svh;
+}
+
+.say {
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.schedule {
+  display: grid;
+  width: 100%;
+  gap: 10px;
+}
+
+.days {
+  display: grid;
+  font-weight: 700;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.row {
+  position: relative;
+  height: clamp(110px, 21svh, 190px);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+        90deg,
+        transparent calc(100% - 3px),
+        var(--half) calc(100% - 3px)
+      )
+      0 0 / 25% 100%,
+    #fff4d9;
+}
+
+.wedding,
+.festival {
+  position: absolute;
+  left: 0;
+  display: grid;
+  height: 58%;
+  border-radius: 14px;
+  color: #1c1608;
+  font-weight: 800;
+  place-items: center;
+  transition: background 0.2s;
+}
+
+.wedding {
+  align-items: start;
+  padding-top: 6px;
+  top: 6%;
+  left: 25%;
+  width: 50%;
+  background: #7eabf2;
+}
+
+.festival {
+  bottom: 6%;
+  z-index: 1;
+  width: 25%;
+  background: #35c4c0;
+  box-shadow: 0 12px 18px -10px rgb(28 22 8 / 0.6);
+  cursor: grab;
+  touch-action: pan-y;
+  transform: translateX(calc(var(--day) * 100%));
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    background 0.2s;
+  user-select: none;
+}
+
+.festival[data-dragging='true'] {
+  cursor: grabbing;
+  transition: background 0.2s;
+}
+
+.festival:focus-visible {
+  outline-offset: 3px;
+}
+
+.drawing[data-conflict='true'] .wedding,
+.drawing[data-conflict='true'] .festival {
+  background: #ff6a43;
+}
+
+.drawing[data-conflict='true'] .wedding {
+  animation: clash 0.45s ease-in-out;
+}
+
+@keyframes clash {
+  20%,
+  60% {
+    transform: translateX(-6px) rotate(-1deg);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px) rotate(1deg);
+  }
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.resource svg {
+  width: 76px;
+  flex: none;
+}
+
+.drawing[data-conflict='true'] .resource svg {
+  animation: clash 0.45s ease-in-out;
+}
+
+.contract {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+  flex: 1;
+  container-type: size;
+}
+
+.paper {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  display: grid;
+  height: min(100cqh, 330px);
+  aspect-ratio: 1 / 1.32;
+  align-content: start;
+  gap: 7%;
+  padding: 5% 5% 0;
+  translate: 0 -50%;
+  background: #fff;
+  box-shadow: 0 24px 34px -20px rgb(28 22 8 / 0.55);
+  clip-path: polygon(0 0, 80% 0, 100% 15%, 100% 100%, 0 100%);
+}
+
+.paper b {
+  max-width: 11ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, 6cqh, 1.4rem);
+  font-stretch: 80%;
+  line-height: 1;
+}
+
+.paper span {
+  height: 9%;
+  min-height: 12px;
+  border-radius: 4px;
+  background: #e4ebe8;
+}
+
+.paper em {
+  position: absolute;
+  right: 8%;
+  bottom: 6%;
+  padding: 2px 12px;
+  background: #1c1608;
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(1.8) rotate(-14deg);
+}
+
+.part {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.part svg {
+  width: clamp(30px, 14cqh, 48px);
+  flex: none;
+  overflow: visible;
+}
+
+.part span {
+  transition: opacity 0.2s;
+}
+
+.part[data-part='owner'] {
+  top: 8%;
+}
+
+.part[data-part='tenant'] {
+  top: 41%;
+  transition-delay: 0.08s;
+}
+
+.part[data-part='terms'] {
+  top: 74%;
+  transition-delay: 0.16s;
+}
+
+.drawing[data-ready='true'] .part {
+  transform: translateX(calc(96cqw - min(100cqh, 330px) * 0.7)) scale(0.5);
+}
+
+.drawing[data-ready='true'] .part[data-part='owner'] {
+  transform: translate(
+      calc(96cqw - min(100cqh, 330px) * 0.7),
+      calc(min(100cqh, 330px) * 0.18)
+    )
+    scale(0.5);
+}
+
+.drawing[data-ready='true'] .part[data-part='terms'] {
+  transform: translate(
+      calc(96cqw - min(100cqh, 330px) * 0.7),
+      calc(min(100cqh, 330px) * -0.13)
+    )
+    scale(0.5);
+}
+
+.part {
+  transform-origin: left center;
+}
+
+.drawing[data-ready='true'] .part span {
+  opacity: 0;
+}
+
+.drawing[data-ready='true'] .paper em {
+  opacity: 1;
+  transform: rotate(-4deg);
+  transition:
+    transform 0.4s var(--ease-out-expo) 0.65s,
+    opacity 0.1s 0.65s;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    gap: 1.6svh;
+  }
+
+  .head h2 {
+    max-width: none;
+    font-size: min(9.4vw, 5svh);
+  }
+
+  .head p {
+    max-width: none;
+    font-size: 0.95rem;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1.05fr;
+  }
+
+  .half {
+    gap: 0.8svh;
+    padding: 1.8svh var(--side);
+  }
+
+  .half h3 {
+    font-size: 1.6rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+    line-height: 1.28;
+  }
+
+  .drawing {
+    gap: 1svh;
+  }
+
+  .row {
+    height: clamp(84px, 13svh, 130px);
+  }
+
+  .schedule {
+    gap: 5px;
+  }
+
+  .resource svg {
+    width: 46px;
+  }
+
+  .contract {
+    min-height: 130px;
+  }
+
+  .paper {
+    right: 2%;
+    gap: 5%;
+  }
+
+  .drawing :global(.btn) {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival,
+  .part,
+  .part span,
+  .drawing[data-ready='true'] .paper em {
+    transition: none;
+  }
+
+  .drawing[data-conflict='true'] .wedding,
+  .drawing[data-conflict='true'] .resource svg {
+    animation: none;
+  }
+}

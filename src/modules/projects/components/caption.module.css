@@ -1,0 +1,40 @@
+.caption {
+  display: grid;
+  gap: 1.2svh;
+}
+
+.say {
+  max-width: 24ch;
+  min-height: 3.6em;
+  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.status {
+  max-width: 34ch;
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+@media (max-width: 820px) {
+  .caption {
+    gap: 0.6svh;
+  }
+
+  .say {
+    max-width: none;
+    min-height: 2.4em;
+    font-size: 1.08rem;
+  }
+
+  .status {
+    max-width: none;
+    font-size: 0.92rem;
+    line-height: 1.25;
+    order: -1;
+  }
+}

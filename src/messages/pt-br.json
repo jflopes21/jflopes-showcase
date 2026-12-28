@@ -1,68 +1,415 @@
 {
-  "Navigation": {
-    "home": "Início",
-    "about": "Sobre",
-    "skills": "Skills",
-    "projects": "Projetos",
+  "Meta": {
+    "title": "João Francisco Lopes, engenheiro de software",
+    "description": "Desenvolvedor full stack com mais de 6 anos de experiência. Crio produtos web e mobile de ponta a ponta e orquestro agentes de IA.",
+    "imageAlt": "Um celular aberto em camadas, com o nome João Francisco e as palavras Software Engineer"
+  },
+  "Nav": {
+    "label": "Principal",
+    "projectsLabel": "Projetos",
+    "skip": "Pular para o conteúdo",
     "experience": "Experiência",
-    "education": "Formação",
-    "contact": "Contato"
+    "projects": "Projetos",
+    "ai": "IA",
+    "about": "Sobre",
+    "contact": "Contato",
+    "language": "English",
+    "languageShort": "EN",
+    "others": "Mais dois"
   },
-  "HeroSection": {
-    "greeting": "Olá, eu sou",
-    "titles": ["Desenvolvedor Full Stack", "Engenheiro de Software"]
+  "Hero": {
+    "label": "Apresentação",
+    "text": "Engenheiro de software com mais de 6 anos de experiência, hoje na Gazin Tech. Construo todas as camadas de um produto e orquestro agentes de IA entre elas.",
+    "primary": "Ver os projetos",
+    "secondary": "Falar comigo",
+    "layers": {
+      "interface": {
+        "name": "Interface",
+        "tech": "React, Next.js, React Native"
+      },
+      "api": { "name": "API", "tech": "Node.js, NestJS, PHP" },
+      "data": { "name": "Dados", "tech": "PostgreSQL, Oracle, Prisma" },
+      "agents": {
+        "name": "Agentes de IA",
+        "tech": "Trabalhando em todas as camadas"
+      }
+    }
   },
-  "AboutSection": {
-    "title": "Sobre Mim",
-    "resumeText": "Brasileiro. Desenvolvedor Full Stack com experiência na criação de soluções web e mobile escaláveis utilizando React, React Native e Node.js (NestJS). Sou um profissional proativo, com grande capacidade de aprendizado e adaptação a novas tecnologias e desafios de backend e frontend. Focado em desenvolver produtos que geram impacto positivo e melhoram a experiência do usuário, atuando de forma colaborativa em ambientes ágeis."
+  "Experience": {
+    "title": "De estagiário a full stack",
+    "lead": "Mais de 6 anos criando aplicações web e mobile.",
+    "roles": {
+      "intern": {
+        "company": "Romagnole",
+        "role": "Estagiário",
+        "period": "Set 2020 a jun 2021",
+        "summary": "Desenvolvimento em Uniface e suporte aos usuários do ERP da empresa.",
+        "points": {
+          "a": "Uniface, JavaScript, SQL e PL/SQL, com bancos Oracle",
+          "b": "Levantamento de requisitos e documentação técnica"
+        }
+      },
+      "junior": {
+        "company": "Romagnole",
+        "role": "Desenvolvedor júnior",
+        "period": "Jul 2021 a ago 2024",
+        "summary": "Desenvolvimento e suporte do ERP da empresa, participando da migração de partes do sistema para a web.",
+        "points": {
+          "a": "Projetos web com React e NestJS para substituir módulos do ERP",
+          "b": "Desenvolvimento em Uniface com Oracle e PL/SQL",
+          "c": "Levantamento de requisitos com as áreas comercial e de negócio",
+          "d": "Também trabalhei com Salesforce"
+        }
+      },
+      "fullstack": {
+        "company": "Gazin Tech",
+        "role": "Desenvolvedor full stack",
+        "period": "Ago 2024 até hoje",
+        "summary": "Desenvolvo sistemas de análise de crédito e de pós-venda, do levantamento de requisitos com as áreas de negócio ao suporte em produção.",
+        "points": {
+          "a": "Ajudo a definir os padrões de IA da empresa, criando modelos de agentes para desenvolvimento e análise",
+          "b": "Criação e orquestração de agentes de IA no dia a dia",
+          "c": "Aplicações web e mobile com React, Next.js e React Native",
+          "d": "APIs REST com Node.js, NestJS e PHP, usando PostgreSQL, Prisma e TypeORM",
+          "e": "Testes automatizados com Jest, Docker e CI/CD no GitLab"
+        }
+      }
+    }
   },
-  "SkillsSection": {
-    "title": "Tecnologias & Skills",
-    "devAriaLabel": "Tecnologias de desenvolvimento utilizadas",
-    "infraAriaLabel": "Tecnologias de infraestrutura utilizadas"
+  "Projects": {
+    "built": "Como foi feito",
+    "close": "Fechar",
+    "challenge": "O desafio",
+    "decisions": "Decisões que fizeram diferença",
+    "stack": "Feito com",
+    "openSite": "Abrir o site",
+    "openApp": "Abrir o app",
+    "beicos": {
+      "name": "Beiço's Beer",
+      "lead": "Uma marca de cerveja artesanal que dá para jogar, e o app que cuida da produção.",
+      "tabsLabel": "Partes do produto",
+      "tabs": { "live": "Lote ao vivo", "game": "Jogo", "brew": "Modo brassa" },
+      "next": "Passar o lote para a próxima etapa",
+      "restart": "Recomeçar o lote",
+      "appAlt": "App de produção mostrando a etapa atual de um lote de exemplo",
+      "siteAlt": "Site público mostrando o mesmo lote na mesma etapa",
+      "brewAlt": "Modo brassa no app: alvo de 67 °C e uma lista de quatro passos",
+      "gameAlt": "Jogo em pixel art. Um personagem atravessa seis fases, dos ingredientes ao brinde.",
+      "walk": "Andar pelo jogo",
+      "stages": {
+        "s0": { "name": "Mostura", "note": "O malte encontra a água quente" },
+        "s1": { "name": "Fervura", "note": "Entra o lúpulo" },
+        "s2": { "name": "Fermentação", "note": "A levedura faz o álcool" },
+        "s3": { "name": "Maturação", "note": "Dois graus, sete dias" },
+        "s4": { "name": "Envase", "note": "O gás se forma na garrafa" }
+      },
+      "levels": {
+        "l0": "Os quatro ingredientes",
+        "l1": "Mostura",
+        "l2": "Fervura",
+        "l3": "Fermentação",
+        "l4": "Envase",
+        "l5": "O brinde"
+      },
+      "detail": {
+        "title": "Como a Beiço's Beer foi feita",
+        "challenge": "Um lote leva semanas e muitos passos pequenos. Quem produz precisa saber o que vem depois. O cliente só quer saber quando fica pronta. As duas respostas devem sair dos mesmos dados.",
+        "flowLabel": "O app de produção envia cada mudança para a API, que salva. O site público lê uma versão filtrada da mesma API.",
+        "flow": {
+          "a": { "name": "App de produção", "note": "React, funciona offline" },
+          "b": { "name": "API", "note": "NestJS, PostgreSQL" },
+          "c": { "name": "Site público", "note": "React, GSAP" }
+        },
+        "decisions": {
+          "a": {
+            "title": "Um repositório, três aplicações.",
+            "text": "App, API e site vivem juntos, com os cálculos cervejeiros em um só pacote compartilhado."
+          },
+          "b": {
+            "title": "O site só recebe o que o cliente pode ver.",
+            "text": "Um endpoint público devolve a cerveja, a etapa e os dias. Nada interno sai da API."
+          },
+          "c": {
+            "title": "Funciona ao lado da panela.",
+            "text": "O app se instala no celular e mantém os últimos dados disponíveis offline."
+          },
+          "d": {
+            "title": "Quem produz decide.",
+            "text": "Qualquer etapa pode ser renomeada, reordenada ou escondida do site."
+          }
+        },
+        "stack": "React, TypeScript, Vite, Tailwind CSS, GSAP, NestJS, Prisma, PostgreSQL",
+        "note": "As telas do app mostram dados de exemplo."
+      }
+    },
+    "paga": {
+      "name": "Paga Eu",
+      "lead": "Cada compra chega, é dividida e mostra quanto ainda dá para gastar.",
+      "status": "Projeto pessoal e privado. Todos os valores são fictícios.",
+      "canSpend": "Pode gastar",
+      "perDay": "{amount} por dia",
+      "newCount": "{count, plural, one {# novo} other {# novos}}",
+      "done": "Pronto",
+      "with": "Com quem",
+      "mine": "Meu",
+      "split": "Dividido",
+      "other": "De outro",
+      "again": "Recomeçar",
+      "items": {
+        "p0": "Pizza de sexta",
+        "p1": "Mercado",
+        "p2": "Ingressos do show"
+      },
+      "say": {
+        "landed": "Chegou uma compra: {item}. De quem é?",
+        "mine": "Tudo seu: {amount} saem do que você pode gastar.",
+        "split": "Dividido com {person}: metade volta.",
+        "other": "{person} te deve tudo. Seu nível sobe de novo.",
+        "done": "Três compras, três toques."
+      },
+      "detail": {
+        "title": "Como o Paga Eu foi feito",
+        "challenge": "A fatura do cartão mistura o que é seu, o que você dividiu e o que outra pessoa pediu para comprar. Sozinha, ela nunca responde à pergunta que importa: quanto ainda posso gastar?",
+        "flowLabel": "A conexão com o banco leva cada compra para a API, que calcula o que é seu. O app mostra o resultado.",
+        "flow": {
+          "a": { "name": "Compras do banco", "note": "Pluggy" },
+          "b": { "name": "API", "note": "NestJS, PostgreSQL" },
+          "c": { "name": "App", "note": "Next.js, instalável" }
+        },
+        "decisions": {
+          "a": {
+            "title": "Um toque por compra.",
+            "text": "Meu, dividido ou de outro. A tela responde na hora, e toda escolha pode ser desfeita."
+          },
+          "b": {
+            "title": "Dinheiro sempre em centavos inteiros.",
+            "text": "Sem surpresa de arredondamento quando a compra é dividida ou parcelada."
+          },
+          "c": {
+            "title": "Saldo nunca é gravado.",
+            "text": "Ele é calculado a partir dos lançamentos, então não tem como sair do lugar."
+          },
+          "d": {
+            "title": "Aberto à IA, nos termos do dono.",
+            "text": "Um conector MCP com OAuth deixa o Claude ler e lançar compras, e o acesso pode ser cortado a qualquer hora."
+          }
+        },
+        "stack": "Next.js, React, TypeScript, TanStack Query, NestJS, TypeORM, PostgreSQL, MCP, OAuth",
+        "note": "As telas foram refeitas para este site, com dados fictícios."
+      }
+    },
+    "vo": {
+      "name": "Liga pro Vô",
+      "lead": "Grave um lembrete com a sua voz. O telefone do vô toca, ele atende e confirma.",
+      "status": "Em desenvolvimento",
+      "app": "O app da família",
+      "phone": "O telefone do vô",
+      "newReminder": "Novo lembrete",
+      "what": "O quê",
+      "medicine": "Remédio da pressão",
+      "when": "Quando ligar",
+      "time": "8h",
+      "message": "Minha voz",
+      "record": "Gravar",
+      "stop": "Parar de gravar",
+      "save": "Salvar lembrete",
+      "today": "Hoje",
+      "calling": "Ligando",
+      "taken": "Tomou",
+      "later": "Vai ligar de novo",
+      "again": "Recomeçar",
+      "family": "Lembrete da família",
+      "ringing": "Tocando",
+      "idle": "8h",
+      "answer": "Atender",
+      "yes": "1, sim",
+      "no": "2, ainda não",
+      "voice": "Oi, vô! Hora do remédio da pressão.",
+      "question": "O senhor já tomou?",
+      "bye": "Muito bem, vô! Até mais tarde.",
+      "say": {
+        "idle": "Toque para gravar. Esta demonstração não usa o seu microfone.",
+        "recording": "Gravando. Toque de novo quando terminar.",
+        "recorded": "Ficou bom. Agora salve.",
+        "ringing": "São 8h. Deste lado não precisa de app, só de telefone.",
+        "talking": "Ele ouve a sua voz e aperta uma tecla.",
+        "confirmed": "A família fica sabendo na hora.",
+        "later": "Ainda não? Ele liga de novo em 30 minutos."
+      },
+      "detail": {
+        "title": "Como o Liga pro Vô está sendo feito",
+        "challenge": "Muitos idosos ignoram notificação de app, mas atendem o telefone. A família quer saber se o remédio foi tomado sem ter que ligar todo dia para perguntar.",
+        "flowLabel": "O app da família agenda o lembrete na API, que faz a ligação por telefone. A resposta volta para a família.",
+        "flow": {
+          "a": { "name": "App da família", "note": "Expo, React Native" },
+          "b": { "name": "API", "note": "NestJS, PostgreSQL" },
+          "c": { "name": "Ligação", "note": "Twilio" }
+        },
+        "decisions": {
+          "a": {
+            "title": "Toda ligação termina de um de dois jeitos.",
+            "text": "Ou é confirmada ou a família é avisada. Caixa postal conta como não atendida."
+          },
+          "b": {
+            "title": "Nunca finge ser alguém ao vivo.",
+            "text": "Uma vinheta curta e uma voz pronta apresentam a gravação, para ninguém se enganar."
+          },
+          "c": {
+            "title": "Insiste, com cuidado.",
+            "text": "Se ninguém atende, tenta de novo em 10 minutos, até três vezes."
+          },
+          "d": {
+            "title": "Um só código para iPhone, Android e web.",
+            "text": "E uma linha de telefone simulada, para os testes nunca ligarem para ninguém."
+          }
+        },
+        "stack": "Expo, React Native, TypeScript, NestJS, Prisma, PostgreSQL, Twilio, Playwright",
+        "note": "Em desenvolvimento. As telas foram refeitas para este site."
+      }
+    },
+    "falta": {
+      "name": "FaltaUma",
+      "lead": "Um álbum de figurinhas no bolso. Ele sempre sabe qual está faltando.",
+      "team": { "t0": "Cometas", "t1": "Tigres", "t2": "Ondas" },
+      "missing": "{count, plural, =0 {Completo} =1 {Falta 1} other {Faltam #}}",
+      "album": "Álbum",
+      "sticker": "{code} {number}, {count, plural, offset:1 =0 {falta} =1 {tenho} other {+# repetida}}",
+      "nextTeam": "Próximo time",
+      "say": {
+        "start": "Só falta uma. Toque nela.",
+        "done": "Time completo!",
+        "extra": "Veio repetida? Ele conta também.",
+        "less": "Segure uma figurinha para tirar."
+      },
+      "detail": {
+        "title": "Como o FaltaUma foi feito",
+        "challenge": "Na hora da troca você tem segundos para responder duas perguntas: preciso desta aqui, e quais repetidas posso dar? Lista no papel é lenta demais.",
+        "flowLabel": "Cada toque atualiza o álbum na memória, que é salvo no celular. Não existe servidor.",
+        "flow": {
+          "a": { "name": "Um toque", "note": "React" },
+          "b": { "name": "Álbum", "note": "994 figurinhas" },
+          "c": { "name": "Seu celular", "note": "Salvo no aparelho" }
+        },
+        "decisions": {
+          "a": {
+            "title": "Sem conta e sem servidor.",
+            "text": "Abre direto no álbum, e os dados nunca saem do celular."
+          },
+          "b": {
+            "title": "Toque soma, segurar tira.",
+            "text": "Uma mão basta, com o pacotinho na outra."
+          },
+          "c": {
+            "title": "Busca do jeito que o colecionador fala.",
+            "text": "Digite o código do time e o número e ele vai direto para a figurinha."
+          },
+          "d": {
+            "title": "Instala como aplicativo.",
+            "text": "É um PWA, então abre pela tela de início."
+          }
+        },
+        "stack": "React, TypeScript, Vite, Tailwind CSS, shadcn/ui, PWA",
+        "note": "Os times e as figurinhas desta demonstração foram inventados para este site."
+      }
+    },
+    "concepts": {
+      "title": "Mais dois, feitos com sócios",
+      "kairos": {
+        "name": "Kairos",
+        "lead": "Gestão de locação de equipamentos para eventos.",
+        "hint": "Arraste o festival para cima do casamento.",
+        "conflict": "Conflito. Um som, dois eventos.",
+        "clear": "Tudo certo.",
+        "resource": "Equipamento de som",
+        "wedding": "Casamento",
+        "festival": "Festival",
+        "slider": "Dia da reserva do festival",
+        "days": { "d0": "Qui", "d1": "Sex", "d2": "Sáb", "d3": "Dom" }
+      },
+      "imobijud": {
+        "name": "Imobijud",
+        "lead": "Contratos de locação prontos em PDF. Trabalho em equipe; atuei principalmente no front end.",
+        "generate": "Gerar o contrato",
+        "reset": "Desmontar",
+        "parts": {
+          "owner": "Proprietário",
+          "tenant": "Inquilino",
+          "terms": "Condições"
+        },
+        "paper": "Contrato de locação"
+      },
+      "note": "Ilustrações simples de cada ideia, não telas dos produtos."
+    }
   },
-  "ProjectsSection": {
-    "title": "Projetos em Destaque",
-    "imobijud_desc": "Plataforma especializada na gestão e automação de processos jurídicos imobiliários.",
-    "kairos_desc": "Sistema de gestão focado em otimização de fluxos de trabalho e produtividade.",
-    "nossofilme_desc": "E-commerce de posters personalizados estilo cinema para eternizar momentos de casais.",
-    "faltauma_desc": "Aplicação voltada para colecionadores gerenciarem a troca de figurinhas de álbuns de futebol."
+  "Ai": {
+    "title": "Um time de agentes",
+    "lead": "Crio agentes de IA, defino o que cada um faz e coordeno como trabalham juntos.",
+    "gazin": "Na Gazin Tech, ajudo a definir os padrões de IA da empresa e crio modelos de agentes para desenvolvimento e análise.",
+    "again": "Montar outra tela",
+    "agents": {
+      "interface": "Interface",
+      "api": "API",
+      "data": "Dados",
+      "tests": "Testes",
+      "review": "Revisão"
+    },
+    "mcp": {
+      "title": "Um app que a IA sabe usar",
+      "lead": "Dei ao Paga Eu um conector MCP. O Claude responde sobre o dinheiro, mas só depois que o dono deixa.",
+      "ask": "Quanto ainda posso gastar?",
+      "closed": "Sem chave, sem resposta.",
+      "consentTitle": "Ligar o Claude ao Paga Eu?",
+      "consentText": "Ele vai poder ver suas contas, lançar e arrumar compras. Você corta quando quiser.",
+      "allow": "Permitir",
+      "checking": "Conferindo a chave",
+      "answer": "Você ainda pode gastar {amount} até a próxima fatura, uns {day} por dia.",
+      "cut": "Cortar acesso",
+      "cutDone": "Acesso cortado. A chave antiga não abre mais nada.",
+      "claude": "Claude",
+      "app": "Paga Eu",
+      "note": "OAuth com PKCE, e nada responde sem uma chave válida. Valores fictícios.",
+      "stateLabel": "Demonstração do conector"
+    }
   },
-  "ExperienceSection": {
-    "title": "Experiência Profissional",
-    "gazin_role": "Desenvolvedor Full Stack",
-    "gazin_period": "Agosto 2024 – Presente",
-    "gazin_achieve1": "Desenvolvimento de sistema de análise de crédito/cobrança (NestJS/React) escalável.",
-    "gazin_achieve2": "Desenvolvimento de sistema de assistência de pós-vendas (PHP/React).",
-    "gazin_achieve3": "Atuação e consumo em APIs RESTful.",
-    "gazin_achieve4": "Colaboração em times ágeis (Scrum/Kanban).",
-    "rom_role": "Desenvolvedor de Software",
-    "rom_period": "Setembro 2020 – Agosto 2024",
-    "rom_achieve1": "Desenvolvimento e manutenção de aplicações web internas (React/Node.js).",
-    "rom_achieve2": "Customização e desenvolvimento na plataforma Salesforce (Apex).",
-    "rom_achieve3": "Manutenção e modernização de sistemas legados.",
-    "rom_achieve4": "Suporte técnico especializado a usuários."
+  "About": {
+    "title": "De ponta a ponta, por escolha",
+    "photoAlt": "João Francisco sorrindo, de camiseta escura",
+    "p1": "Sou desenvolvedor full stack com mais de 6 anos de experiência em aplicações web e mobile. Hoje também projeto e orquestro agentes de IA.",
+    "p2": "Passei 4 anos na Romagnole, onde entrei como estagiário e virei desenvolvedor. Trabalho da interface à API, com foco em arquitetura limpa e testes automatizados.",
+    "education": "Engenharia de Software, UniCesumar, 2020 a 2025",
+    "skills": {
+      "interface": {
+        "name": "Front end e mobile",
+        "list": "React, React Native, Next.js, TypeScript, JavaScript, Tailwind CSS, Shadcn UI"
+      },
+      "api": { "name": "Back end", "list": "Node.js, NestJS, PHP, APIs REST" },
+      "data": {
+        "name": "Dados",
+        "list": "PostgreSQL, Oracle, PL/SQL, Prisma, TypeORM"
+      },
+      "review": {
+        "name": "IA",
+        "list": "Agentes de IA, orquestração de agentes, LLMs, IA generativa, engenharia de prompt"
+      },
+      "tests": {
+        "name": "Ferramentas e práticas",
+        "list": "Docker, Git, GitLab, CI/CD, Jest, SOLID, padrões de projeto, Scrum"
+      }
+    }
   },
-  "EducationSection": {
-    "title": "Formação & Certificados",
-    "academic_subtitle": "Acadêmica",
-    "extra_subtitle": "Idiomas & Cursos Adicionais",
-    "academic_software_eng": "Engenharia de Software | Graduação",
-    "extra_english_title": "Inglês: Nível Avançado",
-    "extra_english_detail": "Proficiência completa no idioma, focado em conversação técnica.",
-    "extra_fullstack_title": "Desenvolvimento Full Stack Moderno",
-    "extra_fullstack_detail": "Cursos e eventos de imersão cobrindo HTML, CSS, JS, TS, React, Node.js, Next.js e NestJS."
+  "Contact": {
+    "title": "Vamos construir algo",
+    "lead": "Escreva sobre uma vaga, um projeto ou uma ideia.",
+    "email": "Enviar um e-mail",
+    "copy": "Copiar e-mail",
+    "copied": "Copiado",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "top": "Voltar ao início"
   },
-  "ContactSection": {
-    "title": "Entre em Contato",
-    "cta": "Vamos Construir o Próximo Projeto?",
-    "support": "Entre em contato para discutir projetos e oportunidades.",
-    "email_display": "E-mail",
-    "phone_display": "Telefone",
-    "github_name": "GitHub",
-    "linkedin_name": "LinkedIn"
-  },
-  "Global": {
-    "copied": "{item} copiado!"
+  "NotFound": {
+    "title": "Esta página não existe",
+    "text": "O link pode ser antigo. Agora está tudo na página inicial.",
+    "back": "Ir para a página inicial"
   }
 }

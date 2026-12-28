@@ -1,0 +1,247 @@
+.layout {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding-bottom: 0;
+}
+
+.head {
+  position: absolute;
+  top: calc(var(--bar) + 5svh);
+  left: var(--side);
+  z-index: 1;
+  display: grid;
+  max-width: 34vw;
+  gap: 2.4svh;
+}
+
+.steps {
+  display: grid;
+  height: calc(100svh - var(--bar) - 2svh);
+  min-height: 560px;
+  align-items: end;
+  grid-template-columns: 1fr 1.15fr 1.9fr;
+  transition: grid-template-columns 0.7s var(--ease-out-expo);
+}
+
+/* An older role takes the room it needs, without covering the title. */
+.steps:has([data-role='intern'][data-open='true']),
+.steps:has([data-role='junior'][data-open='true']) {
+  grid-template-columns: 1.62fr 1.55fr 1.15fr;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 32px);
+  background: var(--step);
+  color: var(--color-ink);
+  transition: height 0.7s var(--ease-out-expo);
+}
+
+.step[data-role='intern'] {
+  --step: #7eabf2;
+  height: 46%;
+}
+
+.step[data-role='junior'] {
+  --step: #35c4c0;
+  height: 62%;
+}
+
+.step[data-role='fullstack'] {
+  --step: var(--color-hot);
+  height: 100%;
+}
+
+/* A short step grows just enough to show its text, and stays below the next one. */
+.step[data-role='intern'][data-open='true'] {
+  height: 60%;
+}
+
+.step[data-role='junior'][data-open='true'] {
+  height: 82%;
+}
+
+.step h3 {
+  line-height: 1.05;
+}
+
+.step button {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  text-align: left;
+}
+
+/* The whole step is the target. */
+.step button::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.step button:focus-visible {
+  outline: 0;
+}
+
+.step button:focus-visible::after {
+  outline: 4px solid #fff;
+  outline-offset: -8px;
+}
+
+.company {
+  font-size: clamp(1.9rem, 3.4vw, 3.6rem);
+  font-stretch: 78%;
+  line-height: 0.95;
+  transition: font-stretch 0.5s var(--ease-out-expo);
+}
+
+.step:hover .company,
+.step[data-open='true'] .company {
+  font-stretch: 105%;
+}
+
+.role {
+  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+  letter-spacing: -0.015em;
+}
+
+.period {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.body {
+  margin-top: 2.4svh;
+  font-size: clamp(1rem, 1.12vw, 1.12rem);
+  font-weight: 550;
+  line-height: 1.4;
+  animation: unfold 0.55s var(--ease-out-expo);
+}
+
+.body p {
+  max-width: 52ch;
+}
+
+.body ul {
+  display: grid;
+  max-width: 60ch;
+  margin-top: 1.8svh;
+}
+
+.body li {
+  padding: 0.55em 0;
+  border-top: 2px solid rgb(14 28 51 / 0.28);
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 821px) {
+  .head {
+    max-width: 40vw;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1.2fr 1.6fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2svh;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .head {
+    position: static;
+    max-width: none;
+    gap: 1svh;
+    padding: 0 var(--side);
+  }
+
+  /* The staircase turns: newest on top, each step wider than the one below. */
+  .steps {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .step,
+  .step[data-role][data-open] {
+    height: auto;
+    padding: 1.7svh var(--side);
+  }
+
+  .step[data-role='intern'] {
+    width: 78%;
+  }
+
+  .step[data-role='junior'] {
+    width: 89%;
+  }
+
+  .step[data-role='fullstack'],
+  .step[data-role][data-open='true'] {
+    width: 100%;
+  }
+
+  .step[data-open='true'] {
+    flex: 1;
+  }
+
+  .company {
+    font-size: 1.7rem;
+  }
+
+  .step button {
+    gap: 3px;
+  }
+
+  .role {
+    font-size: 1.1rem;
+  }
+
+  .period {
+    font-size: 0.95rem;
+  }
+
+  .body {
+    margin-top: 1.2svh;
+    font-size: 0.98rem;
+    line-height: 1.34;
+  }
+
+  .body ul {
+    margin-top: 1svh;
+  }
+
+  .body li {
+    padding: 0.38em 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps,
+  .step,
+  .company {
+    transition: none;
+  }
+
+  .body {
+    animation: none;
+  }
+}
